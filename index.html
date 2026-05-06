@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>House-Of-Daisies Bakery</title>
+
+<style>
+body {margin:0;font-family:Arial;background:#fff8f5;}
+.header {background:#ffe4e8;padding:20px;font-size:20px;}
+.menu-btn {cursor:pointer;font-size:20px;}
+
+.sidebar {
+    position:fixed;
+    top:0;
+    left:-260px;
+    width:260px;
+    height:100%;
+    background:#fff1f3;
+    padding-top:70px;
+    transition:0.3s;
+    z-index:1000;
+}
+
+.sidebar a {
+    display:block;
+    padding:20px;
+    font-size:18px;
+    text-decoration:none;
+    color:#444;
+}
+
+.page {display:none;padding:20px;}
+.active {display:block;}
+
+.banner {
+    text-align:center;
+    font-size:28px;
+    padding:30px;
+    background:#fff1a8;
+}
+
+.search {
+    text-align:center;
+    margin:20px 0;
+}
+
+.search input {
+    width:70%;
+    padding:12px;
+    font-size:16px;
+}
+
+.search button {
+    padding:12px;
+}
+
+.grid {
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.card {
+    background:white;
+    padding:15px;
+    border-radius:10px;
+}
+
+.image {
+    height:150px;
+    background:#eee;
+    text-align:center;
+    line-height:150px;
+}
+
+button {
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    font-size:16px;
+    border:none;
+    background:#f7dfe2;
+    border-radius:10px;
+}
+
+.chatbox {
+    position:fixed;
+    bottom:10px;
+    right:10px;
+    width:280px;
+    background:white;
+    padding:10px;
+    border-radius:10px;
+}
+</style>
+
+<script>
+let cart = [];
+
+function toggleMenu(){
+    let m=document.getElementById("menu");
+    m.style.left = m.style.left==="0px" ? "-260px" : "0px";
+}
+
+function showPage(id){
+    let pages=document.getElementsByClassName("page");
+    for(let p of pages)p.classList.remove("active");
+    document.getElementById(id).classList.add("active");
+    toggleMenu();
+}
+
+function addToCart(name){
+    cart.push(name);
+    alert(name + " added to cart 🍪");
+}
+
+function viewCart(){
+    document.getElementById("cartItems").innerHTML = cart.join("<br>");
+    showPage("checkout");
+}
+
+function chatbot(){
+    let input=document.getElementById("chatInput").value.toLowerCase();
+    let out=document.getElementById("chatOutput");
+
+    if(input.includes("price")){
+        out.innerText="Our baked treats usually range from $10 to $40 depending on size and ingredients 🍪";
+    }
+    else if(input.includes("delivery")){
+        out.innerText="Delivery usually takes 2–7 days depending on your location and preparation time 🌼";
+    }
+    else if(input.includes("order")){
+        out.innerText="Add items to your cart and go to checkout to place your order!";
+    }
+    else if(input.includes("ingredients")){
+        out.innerText="We use fresh, high-quality ingredients in all our baking 🌼";
+    }
+    else{
+        out.innerText="Try asking about prices, delivery, or ingredients 😊";
+    }
+}
+
+function searchProducts(){
+    let input=document.getElementById("search").value.toLowerCase();
+    let cards=document.getElementsByClassName("card");
+
+    for(let c of cards){
+        c.style.display = c.innerText.toLowerCase().includes(input) ? "" : "none";
+    }
+}
+
+function submitReview(){
+    let text=document.getElementById("reviewText").value;
+    document.getElementById("reviews").innerHTML += "<p>⭐ "+text+"</p>";
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="header">
+<span class="menu-btn" onclick="toggleMenu()">Menu</span>
+</div>
+
+<div id="menu" class="sidebar">
+<a onclick="showPage('about')">About</a>
+<a onclick="showPage('cookies')">Cookies</a>
+<a onclick="showPage('best')">Best Sellers</a>
+<a onclick="showPage('sale')">On Clearance</a>
+<a onclick="showPage('reviewsPage')">Reviews</a>
+<a onclick="viewCart()">Cart / Checkout</a>
+</div>
+
+<div id="about" class="page active">
+<div class="banner">House-Of-Daisies Bakery 🌼</div>
+<p>Welcome! We bake fresh cookies and treats daily 🍪</p>
+</div>
+
+<div id="cookies" class="page">
+<h2>Cookies</h2>
+
+<div class="search">
+<input id="search" placeholder="Search cookies...">
+<button onclick="searchProducts()">Search</button>
+</div>
+
+<div class="grid">
+<!-- ADD PRODUCTS HERE -->
+</div>
+</div>
+
+<div id="best" class="page">
+<h2>Best Sellers</h2>
+<div class="grid"></div>
+</div>
+
+<div id="sale" class="page">
+<h2>On Clearance</h2>
+<div class="grid"></div>
+</div>
+
+<div id="checkout" class="page">
+<h2>Checkout</h2>
+<div id="cartItems"></div>
+
+<h3>Your Details</h3>
+<input placeholder="Name"><br><br>
+<input placeholder="Address"><br><br>
+
+<button onclick="alert('Order placed (demo)')">PLACE ORDER</button>
+</div>
+
+<div id="reviewsPage" class="page">
+<h2>Reviews</h2>
+<div id="reviews"></div>
+
+<input id="reviewText" placeholder="Write review">
+<button onclick="submitReview()">Submit</button>
+</div>
+
+<div class="chatbox">
+<b>AI Assistant 🌼</b><br>
+<div id="chatOutput">Hi! Ask about prices, delivery, or orders 😊</div>
+<input id="chatInput" placeholder="Ask something...">
+<button onclick="chatbot()">Send</button>
+</div>
+
+</body>
+</html>
